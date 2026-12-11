@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VocabExplore – Illustrated Vocabulary Logbook (Maritime Edition)</title>
+<meta name="claude:search" content="VocabExplore is an ocean-themed English–Indonesian vocabulary logbook for junior high students. It has 30 illustrated maritime word cards with search and pronunciation, a progress tracker, weekly journal, self-assessment, logbook submission and a teacher dashboard. Similar to a digital student workbook or flashcard app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--blue:#0b7fab;--turq:#aee8ea;--navy:#0a2a4a;--cream:#fff8ea;--sand:#ead9b8;--bg:#fff8ea;--card:#fff;--tx:#0a2a4a;--mut:#4d6a80;--ln:#d9e9ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071b30;--card:#0e2d4a;--tx:#eaf6fa;--mut:#9fc2d0;--ln:#1d4565;--turq:#14506a;--cream:#0e2d4a}}
+:root[data-theme="dark"]{--bg:#071b30;--card:#0e2d4a;--tx:#eaf6fa;--mut:#9fc2d0;--ln:#1d4565;--turq:#14506a;--cream:#0e2d4a}
+html{scroll-behavior:smooth;scroll-padding-top:70px}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Trebuchet MS",Verdana,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;align-items:center}
+nav b{color:#aee8ea;margin-right:8px;white-space:nowrap}nav a{color:#fff;text-decoration:none;padding:6px 11px;border-radius:20px;font-size:14px;white-space:nowrap}nav a:hover{background:var(--blue)}
+section{max-width:1100px;margin:auto;padding:36px 16px}h2{margin:0 0 6px;color:var(--blue)}.sub{color:var(--mut);margin:0 0 18px}
+.hero{background:linear-gradient(#0b7fab,#aee8ea 85%);color:#fff;text-align:center;padding:50px 16px 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,8vw,64px);margin:0}.hero p{max-width:620px;margin:10px auto}.hero .ico{font-size:54px;letter-spacing:10px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:24px;padding:10px 20px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:var(--navy)}.btn.alt{background:var(--sand);color:#0a2a4a}.btn.del{background:#b3402e;padding:4px 12px}
+.box,.card{background:var(--card);border-radius:18px;box-shadow:0 4px 14px rgba(10,42,74,.12);padding:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.art{height:120px;border-radius:12px;background:linear-gradient(#aee8ea,#0b7fab);display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;overflow:hidden}.art small{position:absolute;bottom:3px;left:8px;font-size:11px;color:#fff;background:#0a2a4acc;padding:0 7px;border-radius:8px}
+.card h3{margin:10px 0 2px;font-size:22px}.pos{background:var(--turq);border-radius:10px;padding:1px 9px;font-size:13px}.ipa{color:var(--mut)}
+.card p{margin:4px 0;font-size:14.5px}.card label.c{margin-right:10px;font-size:13.5px;white-space:nowrap}
+input[type=text],input[type=date],textarea,select{width:100%;padding:9px;border:1.5px solid var(--ln);border-radius:10px;font:inherit;background:var(--card);color:var(--tx)}textarea{min-height:70px}
+.sp{background:none;border:0;font-size:22px;cursor:pointer}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bar{height:22px;background:var(--ln);border-radius:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0b7fab,#3fc7c9);width:0;transition:width .4s}
+.pb{margin:3px;border:2px solid var(--ln);background:var(--card);color:var(--tx);border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}.pb.on{background:#1b9a8a;color:#fff;border-color:#1b9a8a}
+.j{border-left:5px solid var(--blue);margin:10px 0}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--ln);padding:6px;text-align:left;font-size:14px}.sc{overflow-x:auto}
+.ok{background:#1b9a8a;color:#fff;padding:14px;border-radius:14px;margin-top:12px}.warn{background:#fff1c9;color:#4a3a00;padding:10px;border-radius:12px}
+footer{background:var(--navy);color:#aee8ea;text-align:center;padding:20px}
+</style></head><body>
+<nav><b>🌊 VocabExplore</b><a href="#home">Home</a><a href="#identity">Student Identity</a><a href="#vocab">Vocabulary</a><a href="#progress">Progress</a><a href="#journal">Journal</a><a href="#assess">Self-Assessment</a><a href="#submit">Submit</a><a href="#teacher" id="tnav" hidden>Teacher</a></nav>
+<header class="hero" id="home"><div class="ico">⛵ 🐬 🚢</div><h1>VocabExplore</h1><h3>Explore Words, Discover the Ocean!</h3>
+<p>Welcome to your maritime vocabulary adventure! Learn 30 English words related to the sea, marine animals, ships, ports, and coastal activities.</p>
+<a class="btn" href="#identity">Start Learning</a>
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="display:block;width:100%;height:90px;margin-top:24px"><path d="M0 60Q150 0 300 60T600 60T900 60T1200 60V120H0Z" fill="#fff8ea" opacity=".6"/><path d="M0 85Q150 35 300 85T600 85T900 85T1200 85V120H0Z" fill="var(--bg)"/></svg></header>
+
+<section id="identity"><h2>👤 Student Identity</h2><p class="sub">Your answers are saved on this device automatically.</p>
+<div class="box row"><div><label>Full Name<input type="text" id="f-name"></label></div><div><label>Class / Semester<input type="text" id="f-cls"></label></div><div><label>Course Name<input type="text" id="f-course"></label></div></div></section>
+
+<section id="vocab"><h2>📖 Vocabulary Learning – Maritime</h2><p class="sub">30 words about the sea, marine animals, boats, ports, and coastal activities.</p>
+<input type="text" id="q" placeholder="🔍 Search a word or meaning…" style="margin-bottom:16px"><p id="cnt" class="sub"></p><div class="grid" id="cards"></div></section>
+
+<section id="progress"><h2>📈 Progress Tracker</h2><p class="sub">Tap a word to mark it as mastered. Tap again to unmark.</p>
+<div class="box"><p><b id="pn">0</b> of 30 words mastered — <b id="pp">0%</b></p><div class="bar"><i id="pbar"></i></div><div id="pbtns" style="margin-top:12px"></div></div></section>
+
+<section id="journal"><h2>📓 Weekly Learning Journal</h2><p class="sub">Add as many entries as you like.</p>
+<div class="box"><div class="row"><label>Date<input type="date" id="j-d"></label><label>Vocabulary Learned<input type="text" id="j-v"></label></div>
+<label>Learning Activities / Usage Context<textarea id="j-a"></textarea></label><label>Difficulties / Notes<textarea id="j-n"></textarea></label><br><br>
+<button class="btn" id="j-add">Submit Journal Entry</button></div><div id="jl"></div></section>
+
+<section id="assess"><h2>🧭 Self-Assessment and Reflection</h2><div class="box sc"><table id="at"></table></div><br>
+<div class="box"><label>Words I Remember Most Easily and Why<textarea id="r-a"></textarea></label><br><label>Difficult Words and My Learning Plan<textarea id="r-b"></textarea></label><br><label>What I Want to Improve in the Next Part<textarea id="r-c"></textarea></label></div></section>
+
+<section id="submit"><h2>⚓ Submit My Logbook</h2><div class="box"><p>Your identity, vocabulary practice, progress, journal entries, and reflection will be sent to your teacher.</p>
+<div id="swarn"></div><button class="btn" id="sbtn">Submit My Logbook</button><div id="sres"></div></div></section>
+
+<section id="teacher" hidden><h2>🧑‍🏫 Teacher Dashboard</h2><p class="sub">Visible only to the page owner and editors. Submissions are read from the shared database.</p>
+<div class="box"><button class="btn alt" id="csv">Download CSV</button><div class="sc" style="margin-top:10px"><table id="tt"></table></div></div><div id="td" style="margin-top:14px"></div></section>
+<footer>🌊 VocabExplore – Maritime Edition · English–Indonesian · Junior High School</footer>
+
+<script>
+const V=[
+["Seawater","","/ˈsiːˌwɔːtə(r)/","Air laut","Salty water found in seas and oceans.","Seawater contains salt.","Air laut mengandung garam.","🧂💧","Blue seawater."],
+["Anchor","","/ˈæŋkə(r)/","Jangkar","A heavy object used to keep a ship in one place.","The captain drops the anchor near the shore.","Kapten menurunkan jangkar di dekat pantai.","⚓","A ship's anchor."],
+["Harbor","","/ˈhɑːbə(r)/","Pelabuhan alami atau teluk","A sheltered area of water where ships can stay safely.","The fishing boats return to the harbor.","Kapal-kapal nelayan kembali ke pelabuhan.","⛴️","Boats in a harbor."],
+["Port","","/pɔːt/","Pelabuhan","A place where ships load and unload people or goods.","The cargo ship arrives at the port.","Kapal kargo tiba di pelabuhan.","🏗️","A busy seaport."],
+["Boat","","/bəʊt/","Perahu","A small watercraft used for travel or fishing.","The family travels by boat.","Keluarga itu bepergian dengan perahu.","🚤","A small fishing boat."],
+["Ship","","/ʃɪp/","Kapal","A large vessel that travels on water.","The ship carries goods across the sea.","Kapal itu membawa barang melintasi laut.","🚢","A large ship."],
+["Sailor","","/ˈseɪlə(r)/","Pelaut","A person who works or travels on a ship.","The sailor checks the ropes.","Pelaut itu memeriksa tali-temali.","🧑🪢","A sailor on a ship."],
+["Captain","","/ˈkæptɪn/","Kapten","The person in charge of a ship or boat.","The captain gives directions to the crew.","Kapten memberikan arahan kepada awak kapal.","🧑‍✈️","A ship captain."],
+["Crew","","/kruː/","Awak kapal","The people who work together on a ship or boat.","The crew prepares the vessel for departure.","Awak kapal menyiapkan kapal untuk berangkat.","🧑‍🤝‍🧑","A ship crew."],
+["Sail","","/seɪl/","Layar","A large piece of cloth that catches the wind to move a boat.","The wind fills the sail.","Angin mengembangkan layar.","⛵","A boat with a sail."],
+["Oar","","/ɔː(r)/","Dayung","A long pole with a flat blade used to row a boat.","He uses an oar to move the small boat.","Dia menggunakan dayung untuk menggerakkan perahu kecil.","🛶","A wooden oar."],
+["Tide","","/taɪd/","Pasang surut","The regular rise and fall of the sea level.","The tide is high this afternoon.","Air laut sedang pasang sore ini.","🌙🌊","High and low tides."],
+["Wave","","/weɪv/","Ombak","A moving ridge of water on the surface of the sea.","A large wave reaches the shore.","Ombak besar mencapai pantai.","🌊","Ocean waves."],
+["Current","","/ˈkʌrənt/","Arus laut","A steady movement of water in a particular direction.","The ocean current moves warm water.","Arus laut menggerakkan air hangat.","🌀","Ocean currents."],
+["Coast","","/kəʊst/","Pesisir","The land beside the sea.","Villages are located along the coast.","Desa-desa terletak di sepanjang pesisir.","🏘️","A coastal village."],
+["Shore","","/ʃɔː(r)/","Tepi pantai","The land along the edge of a sea, lake, or river.","We walk along the shore.","Kami berjalan di sepanjang tepi pantai.","🏖️","A sandy shoreline."],
+["Coral","","/ˈkɒrəl/","Karang","A hard substance formed by tiny sea animals; it builds reefs.","Colorful fish swim around the coral.","Ikan-ikan berwarna-warni berenang di sekitar karang.","🪸","Colorful coral."],
+["Reef","","/riːf/","Terumbu","A ridge of rock or coral near the surface of the sea.","The reef provides shelter for marine life.","Terumbu menyediakan tempat berlindung bagi kehidupan laut.","🐠","A coral reef."],
+["Dolphin","","/ˈdɒlfɪn/","Lumba-lumba","An intelligent sea mammal that breathes air through a blowhole.","A dolphin jumps out of the water.","Seekor lumba-lumba melompat keluar dari air.","🐬","A dolphin swimming."],
+["Whale","","/weɪl/","Paus","A very large sea mammal that breathes air.","A whale swims in the deep ocean.","Seekor paus berenang di laut dalam.","🐋","A whale underwater."],
+["Octopus","","/ˈɒktəpəs/","Gurita","A sea animal with a soft body and eight arms.","An octopus hides between the rocks.","Seekor gurita bersembunyi di antara bebatuan.","🐙","An octopus underwater."],
+["Jellyfish","","/ˈdʒelifɪʃ/","Ubur-ubur","A soft sea animal with a jelly-like body and tentacles.","A jellyfish drifts with the current.","Ubur-ubur terbawa arus.","🪼","A jellyfish in the ocean."],
+["Seahorse","","/ˈsiːhɔːs/","Kuda laut","A small fish with a head that looks like a horse's.","A seahorse holds onto sea grass.","Kuda laut berpegangan pada rumput laut.","🐴🌿","A small seahorse."],
+["Fisherman","","/ˈfɪʃəmən/","Nelayan","A person whose job is catching fish.","The fisherman leaves before sunrise.","Nelayan itu berangkat sebelum matahari terbit.","🎣","A fisherman on a boat."],
+["Fishing Net","","/ˈfɪʃɪŋ net/","Jaring ikan","A net used to catch fish.","The fisherman repairs his fishing net.","Nelayan itu memperbaiki jaring ikannya.","🥅","A fishing net."],
+["Tugboat","","/ˈtʌɡbəʊt/","Kapal tunda","A small powerful boat that pulls or pushes larger vessels.","The tugboat guides the large ship into the port.","Kapal tunda mengarahkan kapal besar menuju pelabuhan.","🛥️","A tugboat near a cargo ship."],
+["Floating Fishing Platform","","/ˈfləʊtɪŋ ˈfɪʃɪŋ ˈplætfɔːm/","Anjungan apung untuk memancing","A floating structure used for fishing or keeping fish in water.","The workers check the floating fishing platform.","Para pekerja memeriksa anjungan apung untuk memancing.","🛖","A floating fishing platform."],
+["Oil Platform","","/ˈɔɪl ˈplætfɔːm/","Anjungan minyak","A large structure at sea used for drilling or producing oil.","The oil platform stands far from the coast.","Anjungan minyak itu berdiri jauh dari pesisir.","🛢️","An offshore oil platform."],
+["Navigate","Verb","/ˈnævɪɡeɪt/","Bernavigasi","To plan and direct the route of a ship or other vehicle.","The captain uses a map to navigate.","Kapten menggunakan peta untuk bernavigasi.","🧭","A captain reading a navigation map."],
+["Marine","Adjective","/məˈriːn/","Kelautan atau laut","Connected with the sea and the life found in it.","Marine animals need a healthy ocean.","Hewan laut membutuhkan samudra yang sehat.","🦈","Marine animals underwater."]];
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const K="vocabexplore-v1",today=new Date().toISOString().slice(0,10);
+let S={id:{},pr:{},dt:{},ck:{},ms:[],jr:[],as:[],rf:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const AS=["I can pronounce all vocabulary words correctly.","I understand the meanings and definitions.","I can use vocabulary in my own sentences.","Illustrations help me remember vocabulary.","I study regularly and record my progress."],LV=["Not Yet","Satisfactory","Good"];
+function card(w,i){const c=S.ck[i]||[0,0,0];return `<div class="card" data-i="${i}"><div class="art">${w[7]}<small>${i+1}. ${esc(w[8])}</small></div>
+<h3>${esc(w[0])} <button class="sp" data-say="${i}" title="Pronounce">🔊</button></h3><p><span class="pos">${w[1]||"Noun"}</span> <span class="ipa">${esc(w[2])}</span></p>
+<p><b>Meaning:</b> ${esc(w[3])}</p><p><b>Definition:</b> ${esc(w[4])}</p><p><b>Example:</b> ${esc(w[5])}</p><p><b>Translation:</b> ${esc(w[6])}</p>
+<label><b>My Practice</b><textarea data-pr="${i}" placeholder="Write your own sentence…">${esc(S.pr[i])}</textarea></label>
+<label><b>Learning Date</b><input type="date" data-dt="${i}" value="${esc(S.dt[i]||"")}"></label><p>
+${["Read Aloud","Writing","Used in a Sentence"].map((t,k)=>`<label class="c"><input type="checkbox" data-ck="${i}:${k}" ${c[k]?"checked":""}> ${t}</label>`).join("")}</p></div>`}
+function drawCards(){const q=$("#q").value.toLowerCase().trim();let n=0;$("#cards").innerHTML=V.map((w,i)=>(!q||(w[0]+w[3]+w[4]).toLowerCase().includes(q))?(n++,card(w,i)):"").join("");$("#cnt").textContent=`Showing ${n} of 30 words`}
+function drawProg(){const m=S.ms.length;$("#pn").textContent=m;$("#pp").textContent=Math.round(m/30*100)+"%";$("#pbar").style.width=m/30*100+"%";
+$("#pbtns").innerHTML=V.map((w,i)=>`<button class="pb ${S.ms.includes(i)?"on":""}" data-ms="${i}">${S.ms.includes(i)?"✓ ":""}${i+1}. ${esc(w[0])}</button>`).join("")}
+function drawJ(){$("#jl").innerHTML=S.jr.map((j,k)=>`<div class="box j"><b>${esc(j.d)}</b> — ${esc(j.v)}<p><b>Activities:</b> ${esc(j.a)}</p><p><b>Notes:</b> ${esc(j.n)}</p><button class="btn del" data-dj="${k}">Delete</button></div>`).join("")||"<p class='sub'>No journal entries yet.</p>"}
+function drawA(){$("#at").innerHTML="<tr><th>Statement</th>"+LV.map(l=>`<th>${l}</th>`).join("")+"</tr>"+AS.map((s,k)=>`<tr><td>${k+1}. ${s}</td>${LV.map(l=>`<td><input type="radio" name="as${k}" data-as="${k}" value="${l}" ${S.as[k]===l?"checked":""}></td>`).join("")}</tr>`).join("")}
+function say(i){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(V[i][0]);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener("click",e=>{const t=e.target;if(t.dataset.say!=null)say(+t.dataset.say);
+if(t.dataset.ms!=null){const i=+t.dataset.ms,p=S.ms.indexOf(i);p<0?S.ms.push(i):S.ms.splice(p,1);save();drawProg()}
+if(t.dataset.dj!=null){S.jr.splice(+t.dataset.dj,1);save();drawJ()}
+if(t.dataset.vs!=null)show(t.dataset.vs)});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
+if(d.pr!=null)S.pr[d.pr]=t.value;if(d.dt!=null)S.dt[d.dt]=t.value;
+if(d.ck!=null){const[i,k]=d.ck.split(":");S.ck[i]=S.ck[i]||[0,0,0];S.ck[i][k]=t.checked?1:0}
+if(d.as!=null)S.as[d.as]=t.value;
+if(t.id.startsWith("f-"))S.id[t.id.slice(2)]=t.value;if(t.id.startsWith("r-"))S.rf[t.id.slice(2)]=t.value;
+save()});
+$("#q").oninput=drawCards;
+$("#j-add").onclick=()=>{const j={d:$("#j-d").value||today,v:$("#j-v").value.trim(),a:$("#j-a").value.trim(),n:$("#j-n").value.trim()};
+if(!j.v&&!j.a)return alert("Please fill in the vocabulary learned or the learning activities.");S.jr.unshift(j);save();["v","a","n"].forEach(x=>$("#j-"+x).value="");drawJ()};
+["name","cls","course"].forEach(k=>$("#f-"+k).value=S.id[k]||"");["a","b","c"].forEach(k=>$("#r-"+k).value=S.rf[k]||"");$("#j-d").value=today;
+drawCards();drawProg();drawJ();drawA();
+/* backend */
+let db=null,uid=null,subs=[];
+function payload(){return{id:S.id,practice:V.map((w,i)=>({w:w[0],text:S.pr[i]||"",date:S.dt[i]||"",ro:(S.ck[i]||[])[0]|0,wr:(S.ck[i]||[])[1]|0,us:(S.ck[i]||[])[2]|0})).filter(p=>p.text||p.date||p.ro||p.wr||p.us),mastered:S.ms.slice().sort((a,b)=>a-b).map(i=>V[i][0]),journal:S.jr,assess:AS.map((s,k)=>({s,a:S.as[k]||""})),reflection:S.rf}}
+$("#sbtn").onclick=async()=>{const r=$("#sres");if(!(S.id.name||"").trim()){r.innerHTML='<div class="warn">Please enter your Full Name in Student Identity first.</div>';return}
+if(!db||!uid){r.innerHTML='<div class="warn">No database is connected for this page view, so your logbook was <b>not</b> sent to your teacher. Open the link your teacher shared while signed in, then try again.</div>';return}
+try{const p=payload();await db.collection("submissions").doc(uid).set({name:S.id.name,cls:S.id.cls||"",course:S.id.course||"",mastered:S.ms.length,at:Date.now(),data:JSON.stringify(p)});
+r.innerHTML=`<div class="ok">✅ Logbook submitted successfully, ${esc(S.id.name)}! You can submit again to update it.</div>`}catch(e){r.innerHTML='<div class="warn">Submission failed ('+esc(e.code||e.message||"error")+'). Your work is still saved on this device. Please try again.</div>'}};
+(async()=>{try{if(!window.claude)throw 0;const u=await claude.use("user");db=await claude.use("db");if(u&&db){uid=await u.id();if(await u.canEdit()){$("#teacher").hidden=false;$("#tnav").hidden=false;
+db.collection("submissions").onSnapshot(s=>{subs=s.docs.map(d=>({id:d.id,...d.data()}));drawT()},()=>{})}}}catch(e){}
+if(!db)$("#swarn").innerHTML='<div class="warn">Heads-up: no shared database is connected in this view. Your work is saved only on this device, and submissions to your teacher will not be stored.</div>'})();
+function drawT(){$("#tt").innerHTML="<tr><th>Name</th><th>Class</th><th>Mastered</th><th>Submitted</th><th></th></tr>"+subs.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.mastered)}/30</td><td>${new Date(s.at).toLocaleString()}</td><td><button class="btn alt" data-vs="${esc(s.id)}">View</button></td></tr>`).join("")||"<tr><td>No submissions yet.</td></tr>"}
+function show(id){const s=subs.find(x=>x.id===id);if(!s)return;let p={};try{p=JSON.parse(s.data)}catch(e){}
+$("#td").innerHTML=`<div class="box"><h3>${esc(s.name)} — ${esc(s.cls)} — ${esc(s.course)}</h3><p><b>Mastered (${(p.mastered||[]).length}/30):</b> ${esc((p.mastered||[]).join(", "))}</p>
+<h4>Practice</h4>${(p.practice||[]).map(x=>`<p><b>${esc(x.w)}</b> (${esc(x.date)}) ${x.ro?"🗣":""}${x.wr?"✍":""}${x.us?"💬":""}: ${esc(x.text)}</p>`).join("")}
+<h4>Journal</h4>${(p.journal||[]).map(j=>`<p><b>${esc(j.d)}</b> ${esc(j.v)} — ${esc(j.a)} (${esc(j.n)})</p>`).join("")}
+<h4>Self-assessment</h4>${(p.assess||[]).map(a=>`<p>${esc(a.s)} <b>${esc(a.a||"–")}</b></p>`).join("")}
+<h4>Reflection</h4><p><b>Easy words:</b> ${esc((p.reflection||{}).a)}</p><p><b>Difficult words:</b> ${esc((p.reflection||{}).b)}</p><p><b>To improve:</b> ${esc((p.reflection||{}).c)}</p></div>`;$("#td").scrollIntoView()}
+$("#csv").onclick=async()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const h=["Name","Class","Course","Mastered","Submitted","Mastered words","Journal entries","Practice sentences","Assessment","Easy words","Difficult words","To improve"];
+const rows=subs.map(s=>{let p={};try{p=JSON.parse(s.data)}catch(e){}const r=p.reflection||{};return[s.name,s.cls,s.course,s.mastered,new Date(s.at).toISOString(),(p.mastered||[]).join("; "),(p.journal||[]).map(j=>j.d+": "+j.v+" - "+j.a+" ("+j.n+")").join(" | "),(p.practice||[]).map(x=>x.w+": "+x.text).join(" | "),(p.assess||[]).map(a=>a.a).join("; "),r.a,r.b,r.c].map(q).join(",")});
+try{const d=await claude.use("downloads");await d.save({filename:"vocabexplore-submissions.csv",data:"\ufeff"+[h.map(q).join(","),...rows].join("\n")})}catch(e){alert("Download was not completed.")}};
+</script></body></html>
